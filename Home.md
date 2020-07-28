@@ -24,11 +24,21 @@ https://user-images.githubusercontent.com/62321882/88676584-d3271780-d11e-11ea-9
 tidak lupa juga mengatur css dengan code sebagai beriku <br> 
 https://user-images.githubusercontent.com/62321882/88676692-fa7de480-d11e-11ea-894f-0737ea99aa5e.png
 setelah itu mengatur component.ts nya dengan code sebagai berikut : <br>
-
+https://user-images.githubusercontent.com/62321882/88676982-53e61380-d11f-11ea-9d27-487a25ef62d2.png<br>
+pada code login diatas menggunakan sistem login sederhana bukan dari data base melainkan if else dengan password dan email admin.<br>
+jangan lupa pula untuk melakukan import import pada aplikasi terkait. dan hasilnya seperti gambar dibawah <br> 
+https://user-images.githubusercontent.com/62321882/88677333-b808d780-d11f-11ea-9a83-9f914807257c.png <br>
 kemudian membuat ui pada halaman home , dengan kode seperti gambar dibawah : <br> 
 https://user-images.githubusercontent.com/62321882/88675976-1f258c80-d11e-11ea-8220-86118a5ab35b.png <br>
 dan hasilnya dibabawah sebagai berikut <br>
-https://user-images.githubusercontent.com/62321882/88676349-89d6c800-d11e-11ea-95c4-bd59eab7d81b.png
+https://user-images.githubusercontent.com/62321882/88678707-53e71300-d121-11ea-8bb5-029e6bc60844.png<br>
+berikutnya adalah membuat list menu, sebelumnya import material list menu ke module terlebih dahulu <br> 
+https://user-images.githubusercontent.com/62321882/88677968-85131380-d120-11ea-9a2d-e48e2ce4c7a4.png <br> 
+kemudian menambahkan kompoen menu pada home html <br>
+https://user-images.githubusercontent.com/62321882/88678277-dde2ac00-d120-11ea-9fea-a117f8497edc.png <br>
+dan hasilnya sebagai berikut <br>
+https://user-images.githubusercontent.com/62321882/88678528-226e4780-d121-11ea-9324-5100d27a8024.png
+
 
 
  
