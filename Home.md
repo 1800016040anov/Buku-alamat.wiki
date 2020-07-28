@@ -236,6 +236,32 @@ konsepnya sama dalam ci4 juga sudah ada fungsi untuk melalukan edit data  langka
 
 lalu melakukan testing dengang memanggil controller 'localhost:8080/Pengunjung/deletedata/id' dan apabila berhasil akan ada pesan <br>
 ![image](https://user-images.githubusercontent.com/62321882/88729154-caa5ff80-d165-11ea-808a-44e0e7237c11.png) <br>
+< setelah semuanya siap kembali ke angular lalu import api service  ke modu lalu panggil rest api yang kita buat tadi di service.api.ts <br>
+![image](https://user-images.githubusercontent.com/62321882/88729503-a39bfd80-d166-11ea-9918-24fe5d5b2c83.png)<br> 
+setelah jangan lupa menambahkan fungtion edit seperti pada tambah datadengan memanipulasi function tambah data dengan kode sbb <br> 
+![image](https://user-images.githubusercontent.com/62321882/88729661-fb3a6900-d166-11ea-8997-db55d37c2c3f.png) <br> 
+kemudian pada home.ts <br> 
+![image](https://user-images.githubusercontent.com/62321882/88729732-26bd5380-d167-11ea-83c3-81c7be58f602.png)<br>
+pada komponent button logout saya hanya membuat link yang mengarah pada menu login  
+pada komponen yang lain di pembahasanya sebelunya karena saya sudah memanggil nilai dari rest-api ci nya maka tidak perlu lagi untuk di konfigurasi <br> 
+semua cara bisa saja dilakukan asal memastikan nilai yang dipanggil sinkron dengan rest-api , componet.ts dan component htmlnya  berikut hasil akhir dari project saya 
+
+## tampilan login 
+![image](https://user-images.githubusercontent.com/62321882/88730138-00e47e80-d168-11ea-9955-47fae7f0e8f9.png)
+## tampilan menu home 
+![image](https://user-images.githubusercontent.com/62321882/88730095-e6120a00-d167-11ea-842b-b727fbbc74d1.png)
+## tampilan menu tambah data 
+![image](https://user-images.githubusercontent.com/62321882/88730232-39845800-d168-11ea-8659-86a13ee2429f.png)
+## tampilan menu detail
+![image](https://user-images.githubusercontent.com/62321882/88730319-66386f80-d168-11ea-94d1-4883cd026395.png)
+## tampilan menu edit data 
+![image](https://user-images.githubusercontent.com/62321882/88730371-7cdec680-d168-11ea-9501-e67e2f82ba20.png)
+## tampilan menu delete 
+![image](https://user-images.githubusercontent.com/62321882/88730416-98e26800-d168-11ea-9c7c-7af3d1291431.png)
+
+
+
+
 
 
 
