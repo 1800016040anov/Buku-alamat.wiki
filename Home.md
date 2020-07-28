@@ -57,7 +57,198 @@ https://user-images.githubusercontent.com/62321882/88722580-118df800-d15a-11ea-8
 sertlah itu memberi fungsi  pengalamatan pada tombol detail alamat <br>
 https://user-images.githubusercontent.com/62321882/88722823-79dcd980-d15a-11ea-9987-6cfd48e92ef4.png <br> 
 dan hasilnya seperti gambar dibawah ini : <br> 
-https://user-images.githubusercontent.com/62321882/88722945-a42e9700-d15a-11ea-97cf-6e0979437df9.png
+https://user-images.githubusercontent.com/62321882/88722945-a42e9700-d15a-11ea-97cf-6e0979437df9.png <br> 
+setelah itu kita akan membuat dialog konfirmasi fungsi hapus, tambahkan `ng g c dialog-konfirmasi` pada cmd anda , kemudian ke componet home.ts  <br> 
+https://user-images.githubusercontent.com/62321882/88725477-bdd1dd80-d15e-11ea-831d-d5ce404deb19.png <br> 
+kemudian lanjut ke dialog-komfirmasi.html untuk membuat ui dialog inputnya <br> 
+https://user-images.githubusercontent.com/62321882/88725601-f2de3000-d15e-11ea-801c-6c7c1e4f07fa.png <br> 
+dan pada dialog-konfirmasi.ts tambahkan fungsi pada tombol konfirmasi diatas agar ketika di klik dialog tertutup <br> 
+https://user-images.githubusercontent.com/62321882/88725776-346edb00-d15f-11ea-953e-d5877b2db711.png <br> 
+berikut hasilnya <br> 
+https://user-images.githubusercontent.com/62321882/88725909-68e29700-d15f-11ea-9155-601b3e030ec6.png <br> 
+kemdian kita akan beranjak kepada backendnya yakni codeigniter hal yang akan kita lakukan yang pertama adalah menginstal ci , nya pada kali ini saya akan menggunakan ci 4 karen update-annya lebih terbaru dengan menggunakan update terbaru maka kemanannya nya juga saya rasa bisa lebih dari pada framework lawasnya.  ada dua cara untuk menginstall framework ini, yang pertama dengan mendownload rarn dari halaman resminya atau melalui cmd/gitbash saya melakukannnya melalui gitbash, langkah langkahnya adalah sbeagai berikut : <br> 
+asumsikan kita sudah mempunyai gitbash , masuk ke folder htdocs kemudian klik kanan lalu tuliskan kode berikut `composer create-project codeigniter4/appstarter buku-alamat`, tunggu proses instalasinya, setelah selesai klik kanan lalu buka melalui vscode , hal berikutnya yang akan kita lakukan adalah mengkonfigurasi  bagian env diubah menjadi .env untuk mengubah enviorment dari production menjadi development kemudia membuat settingan database sebagi berikut <br> 
+https://user-images.githubusercontent.com/62321882/88726729-d7742480-d160-11ea-8d2d-d355738a03a7.png <br> 
+lalu sekarang kita akan membuat settingan database pada localhost phpmyadmin, dengan struktur tabel sebagai berikut <br>
+![image](https://user-images.githubusercontent.com/62321882/88727797-e0fe8c00-d162-11ea-9d09-0004e41990b7.png <br>
+oke setelah itu kita beranjak ke setting model, buatlah models dengan nama PModels kemudian buat code seperti gambar <br> 
+https://user-images.githubusercontent.com/62321882/88726958-35087100-d161-11ea-9f64-bdf1e4b2cea0.png <br> 
+oke setelah selesai kita akan pindah ke controller dengan memasukkan code sebagi berikut <br> 
+> <?php
+
+namespace App\Controllers;
+
+use Codeigniter\Controller;
+use CodeIgniter\RESTful\ResourceController;
+
+class Pengunjung extends ResourceController
+{
+    protected $format = 'json';
+    protected $modelName = 'App\Models\PModels';
+
+    public function index()
+    {
+
+        return $this->respond($this->model->findAll(), 200);
+    }
+    public function data()
+    {
+
+        return $this->respond($this->model->findAll(), 200);
+    }
+    public function detail($id = null)
+    {
+        $get = $this->model->ambildata($id);
+        return $this->respond($get, 200);
+    }
+
+    public function add()
+    {
+        $valid = $this->validate([
+            'Nama' => [
+                'label' => 'Nama',
+                'rules' => 'required',
+                'errors' => [
+                    'required' => '(field) Wajib Diisi dan Tidak Boleh Kosyoong'
+                ]
+            ]
+        ]);
+        if (!$valid) {
+            $response = [
+                'status' => 500,
+                'error' => true,
+                'data' => \config\Services::validation()->getErrors(),
+            ];
+            return $this->respond($response, 200);
+        } else {
+            $Nama = $this->request->getPost('Nama');
+            $Alamat = $this->request->getPost('Alamat');
+            $Kota = $this->request->getPost('Kota');
+            $Propinsi = $this->request->getPost('Propinsi');
+            $KodePos = $this->request->getPost('KodePos');
+            $Nomer = $this->request->getPost('Nomer');
+            $Email = $this->request->getPost('Email');
+            $data = [
+                'Nama' => $Nama,
+                'Alamat' => $Alamat,
+                'Kota' =>  $Kota,
+                'Propinsi' => $Propinsi,
+                'KodePos' => $KodePos,
+                'Nomer' => $Nomer,
+                'Email' => $Email
+            ];
+            $simpan = $this->model->adddata($data);
+            if ($simpan) {
+                $msg = ['massage' => 'data berhasil di daftarkan'];
+                $response = [
+                    'status' => 200,
+                    'error' => true,
+                    'data' => $msg,
+
+                ];
+                return $this->respond($response, 200);
+            }
+        }
+    }
+
+    public function edit($id = null)
+    {
+        $valid = $this->validate([
+            'Nama' => [
+                'label' => 'Nama',
+                'rules' => 'required',
+                'errors' => [
+                    'required' => '(field) Wajib Diisi dan Tidak Boleh Kosyoong'
+                ]
+            ]
+        ]);
+        if (!$valid) {
+            $response = [
+                'status' => 500,
+                'error' => true,
+                'data' => \config\Services::validation()->getErrors(),
+            ];
+            return $this->respond($response, 200);
+        } else {
+            $Nama = $this->request->getPost('Nama');
+            $Alamat = $this->request->getPost('Alamat');
+            $Kota = $this->request->getPost('Kota');
+            $Propinsi = $this->request->getPost('Propinsi');
+            $KodePos = $this->request->getPost('KodePos');
+            $Nomer = $this->request->getPost('Nomer');
+            $Email = $this->request->getPost('Email');
+            $data = [
+                'Nama' => $Nama,
+                'Alamat' => $Alamat,
+                'Kota' =>  $Kota,
+                'Propinsi' => $Propinsi,
+                'KodePos' => $KodePos,
+                'Nomer' => $Nomer,
+                'Email' => $Email
+            ];
+            $edit = $this->model->updatedata($data, $id);
+            if ($edit) {
+                $msg = ['massage' => 'data berhasil di editkeun'];
+                $response = [
+                    'status' => 200,
+                    'error' => true,
+                    'data' => $msg,
+
+                ];
+                return $this->respond($response, 200);
+            }
+        }
+    }
+    
+}
+
+
+tidak lupa juga pada public/index kita tambahkan izin untuk akses client dengan code `header("Access-Control-Allow-Origin: *");` oke selanjutnya kita coba melakukan testing menggunakan aplikasi postman, jangan lupa dijalankan `php sprak serve` pada gitbash folder tersebut lalu buka postman dan acces `localhost:8080/Pengunjung` , karena nama controllernya disini pengunjung , kemudian send lalu akan keluar read isi dari database kita <br>
+![image](https://user-images.githubusercontent.com/62321882/88727568-72213300-d162-11ea-84a6-4ca29850ab4a.png <br> 
+setelah percobaan read kita akan beralih ke insert data masukkan code `localhost:8080/Pengunjung/add` lalu edit pada body-form masukkan key sebagian nama kolom lalu value sebagai isiannya ,, dalam kontroller saya saya menambahkan validasi pada key nama , apabila nama tidak di isi maka akan muncul eror dan apabila di isi maka akan muncul pesan data berhasil ditambahkan berikut simulasinya <br> 
+apabila tida menambahkan nama <br> 
+![image](https://user-images.githubusercontent.com/62321882/88728116-96c9da80-d163-11ea-818c-a3808eb20175.png) <br>
+<br<apabila sukses :
+ <br> 
+![image](https://user-images.githubusercontent.com/62321882/88728230-d2fd3b00-d163-11ea-8fc9-1cb0c5ae678c.png)<br> 
+
+oke berikutnya kita akan mencoba edit data, edit data agak nya kurang lebih sama dengan tambah data bedanya kita menggunakan id untuk memanggil value nya  dan kemudian diubah, untuk melakukan testing pada postman dengan 'localhost:8080/Pengunjung/edit/id' apabila id tersebut dipanggil maka  value yang kita tambahkan tersebut mengarah ke row yang sudah ada untuk di edit<br>  
+kedmudian testing untuk menampilkan detail konsepnya sama seperti edit data namun untuk menampilkan detail hanya membaca link sesuai id saja <br>
+![image](https://user-images.githubusercontent.com/62321882/88728589-adbcfc80-d164-11ea-9a7f-f6057bc7ab5c.png)<br> 
+
+kemudian berikutnya untuk menambahkan fungsi delete, sebagai berikut <br> 
+>  public function deletedata($id = null)
+    {
+         $this->model->deletedata($id);
+         $msg = ['message' => 'data barang berhasil dihapus gan'];
+
+         $response = [
+             'data' => $msg,
+         ];
+         return $this->respond($response, 200);
+  }
+
+konsepnya sama dalam ci4 juga sudah ada fungsi untuk melalukan edit data  langkahnya hanya dengan menambahkan model seperti dibawah pada PMmodels <br>
+> public function deletedata($id = null)
+    {
+        return $this->db->table($this->table)->delete(['id' => $id]);
+    }
+
+lalu melakukan testing dengang memanggil controller 'localhost:8080/Pengunjung/deletedata/id' dan apabila berhasil akan ada pesan <br>
+![image](https://user-images.githubusercontent.com/62321882/88729154-caa5ff80-d165-11ea-808a-44e0e7237c11.png) <br>
+
+
+
+
+
+ 
+
+
+
+
+ 
+
+
 
 
 
