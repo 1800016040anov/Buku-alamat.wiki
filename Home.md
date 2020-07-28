@@ -37,7 +37,33 @@ https://user-images.githubusercontent.com/62321882/88677968-85131380-d120-11ea-9
 kemudian menambahkan kompoen menu pada home html <br>
 https://user-images.githubusercontent.com/62321882/88678277-dde2ac00-d120-11ea-9fea-a117f8497edc.png <br>
 dan hasilnya sebagai berikut <br>
-https://user-images.githubusercontent.com/62321882/88678528-226e4780-d121-11ea-9324-5100d27a8024.png
+https://user-images.githubusercontent.com/62321882/88678528-226e4780-d121-11ea-9324-5100d27a8024.png<br>
+berikutnya adalah kita akan membuat dialog ui dari tambah data, import module form, dialog, dan input ke module <br> 
+https://user-images.githubusercontent.com/62321882/88720533-99263780-d157-11ea-89c7-df1822533bdd.png <br>
+setelah itu tambahkan koponent tambah alamat `  ng generate component tambah-alamat` jangan lupa menambahkan compoen tersebut ke entry compnent dimodul dan juga declaration , setelah itu membuat design htmlnya codin nya seperti gambar dibawah ini 
+https://user-images.githubusercontent.com/62321882/88720929-38e3c580-d158-11ea-8f3b-ae1be4d1bc60.png <br> 
+untuk tombolnya sebagai berikut <br> 
+https://user-images.githubusercontent.com/62321882/88721188-a132a700-d158-11ea-9852-d8361e4c7048.png
+kemudian untuk memanggilnya, pada home.component.ts tambahkan fungsi tambah alamat : <br>
+https://user-images.githubusercontent.com/62321882/88721274-c7584700-d158-11ea-8641-d379cb9890d3.png <br> 
+jangan lupa juga menambahkan buatAlamat() pada button tambah pada app.component.html <br> 
+https://user-images.githubusercontent.com/62321882/88721394-fa023f80-d158-11ea-8b81-957dd3a61753.png <br> 
+dan hasilnya adalah sebagai berikut <br> 
+https://user-images.githubusercontent.com/62321882/88721840-582f2280-d159-11ea-9389-38823639259d.png <br> 
+setelah itu kita akan membuat UI pada detail , dengan cara menambahkan komponent `ng generate component detail-alamat` module akan otomatis menambahkan detail alamat, namun kita juga harus mendeklarasikan dan menambahkannya di entry komponent secara mandiri , setelah itu memeberi design UI pada detail component html : <br>
+https://user-images.githubusercontent.com/62321882/88722515-f0c5a280-d159-11ea-9777-644bbe1c3b90.png <br> 
+dan menambahkan fungsi agar bisa tehubung ke menu button pada home.component.ts <br> 
+https://user-images.githubusercontent.com/62321882/88722580-118df800-d15a-11ea-8ff6-a783572240b6.png
+sertlah itu memberi fungsi  pengalamatan pada tombol detail alamat <br>
+https://user-images.githubusercontent.com/62321882/88722823-79dcd980-d15a-11ea-9987-6cfd48e92ef4.png <br> 
+dan hasilnya seperti gambar dibawah ini : <br> 
+https://user-images.githubusercontent.com/62321882/88722945-a42e9700-d15a-11ea-97cf-6e0979437df9.png
+
+
+
+
+
+
 
 
 
