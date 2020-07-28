@@ -12,7 +12,24 @@ https://user-images.githubusercontent.com/62321882/88672569-2e0a4000-d11a-11ea-9
  pada gambar diatas penulis melakukan import terhadap material/folder yang digunakan setealh itu pada `cons route` tanda petik kosong menunjukkan bahwa apabila link di akses tanpa folder yang spesifik maka akan diarahkan ke tombol login <br> 
 next step yang akan kita lakukan adalah membuat UI dari masing-masing komponen sebelum nanti kita integrasikan dengan backend codeigniter.<br>
 setiing app.component.html pada component ini kita cukup hanya menaruh toolbar saja  dengan code seperi berikut <br> 
-https://user-images.githubusercontent.com/62321882/88673485-3fa01780-d11b-11ea-9bfd-3ad8b2cc9eaf.png <br>
-didalam app terdapat 2 button , button pertama akan diarahkan ke componet fungsi buatalamat() yang akan kita bicarakan di next step, kemudian button pertama akan ngelink ke home sebagimaana yang telah di buat pada routing, 
+https://user-images.githubusercontent.com/62321882/88673485-3fa01780-d11b-11ea-9bfd-3ad8b2cc9eaf.png 
+https://user-images.githubusercontent.com/62321882/88674840-e0db9d80-d11c-11ea-9eb0-6e2a4b456db7.png<br>
+didalam app terdapat 2 button , button pertama akan diarahkan ke componet fungsi buatalamat() yang akan kita bicarakan di next step, kemudian button pertama akan ngelink ke home sebagimaana yang telah di buat pada routing, kemudian kita akan membuat tampilan home yang akan menampilkan kartu daftar tamu. <br>
+langkah pertama adalah mengimport module card ,list dan icon kedalam app.ts.module seperti gambar dibawah
+https://user-images.githubusercontent.com/62321882/88675607-aa525280-d11d-11ea-991f-a683447185f3.png < br> 
+sesuaikan importnya pada bagian bawah <br>
+https://user-images.githubusercontent.com/62321882/88675766-dcfc4b00-d11d-11ea-9c77-b65b0120acb2.png <br>
+selanjutya kita akan membuat ui pada halaman login dengan code sebagai berikut <br> 
+https://user-images.githubusercontent.com/62321882/88676584-d3271780-d11e-11ea-9ab0-8ccf4b6f02c2.png <br> 
+tidak lupa juga mengatur css dengan code sebagai beriku <br> 
+https://user-images.githubusercontent.com/62321882/88676692-fa7de480-d11e-11ea-894f-0737ea99aa5e.png
+setelah itu mengatur component.ts nya dengan code sebagai berikut : <br>
+
+kemudian membuat ui pada halaman home , dengan kode seperti gambar dibawah : <br> 
+https://user-images.githubusercontent.com/62321882/88675976-1f258c80-d11e-11ea-8220-86118a5ab35b.png <br>
+dan hasilnya dibabawah sebagai berikut <br>
+https://user-images.githubusercontent.com/62321882/88676349-89d6c800-d11e-11ea-95c4-bd59eab7d81b.png
+
+
  
 
